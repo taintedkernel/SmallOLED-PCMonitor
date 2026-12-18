@@ -35,6 +35,14 @@ if os.path.isdir(_COMMON_DIR) and _COMMON_DIR not in sys.path:
 # Vendored Linux sensor backend (discovery + per-metric value reading).
 import linux_sensors as lx  # noqa: E402
 
+# Optional, single-machine hack (screensaver -> display power sync) - safe to
+# delete screensaver_display_sync.py entirely; the script runs fine without it.
+try:
+    import screensaver_display_sync
+except ImportError as e:
+    print(f"[screensaver-sync] DEBUG: module not loaded ({e}); display sync disabled")
+    screensaver_display_sync = None
+
 # Optional system tray (pystray needs AppIndicator/GTK on some desktops).
 try:
     import pystray
@@ -463,6 +471,11 @@ def main():
     print("\n" + "=" * 60)
     print("  PC STATS MONITOR v4 (Linux) - web UI + tray")
     print("=" * 60 + "\n")
+
+    # Mirrors Cinnamon's screensaver lock state to the device display; no-op if
+    # the optional screensaver_display_sync.py module isn't present.
+    if screensaver_display_sync:
+        screensaver_display_sync.start_screensaver_watcher(CONFIG_FILE, DEFAULT_CONFIG["esp32_ip"])
 
     role = acquire_single_instance()
     if role == "secondary":

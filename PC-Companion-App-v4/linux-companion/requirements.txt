@@ -13,6 +13,7 @@ pystray         # system-tray icon (needs AppIndicator/GTK on some desktops)
 pillow          # tray icon image (used by pystray)
 soundcard       # audio visualizer: captures the PulseAudio/PipeWire monitor
 numpy           # audio visualizer: the FFT
+dbus-next       # screensaver_display_sync.py (Cinnamon-only, single-machine hack)
 
 # The audio visualizer needs a *monitor* source to record from, which
 # PulseAudio and PipeWire both expose for the default output. Without
